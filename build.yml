@@ -1,0 +1,30 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Create Android project and build
+        run: |
+          flutter create --platforms=android --project-name pdf_duo build_app
+          cp pubspec.yaml build_app/pubspec.yaml
+          cp -r lib/. build_app/lib/
+          cd build_app
+          flutter pub get
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-duo-apk
+          path: build_app/build/app/outputs/flutter-apk/app-release.apk
+          
