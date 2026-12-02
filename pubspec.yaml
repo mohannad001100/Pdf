@@ -1,0 +1,17 @@
+name: pdf_duo
+description: PDF viewer with split screen
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  syncfusion_flutter_pdfviewer: any
+  file_picker: ^8.1.2
+
+flutter:
+  uses-material-design: true
+  
