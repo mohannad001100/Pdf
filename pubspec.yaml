@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   syncfusion_flutter_pdfviewer: any
-  file_picker: ^8.1.2
+  file_picker: any
 
 flutter:
   uses-material-design: true
