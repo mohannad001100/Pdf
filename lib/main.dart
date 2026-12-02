@@ -83,7 +83,7 @@ class _PdfPaneState extends State<PdfPane> {
   ]);
 
   Future<void> _open() async {
-    final r = await FilePicker.pickFiles(
+    final r = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf'],
       withData: true,
@@ -98,7 +98,7 @@ class _PdfPaneState extends State<PdfPane> {
 
   Future<void> _save() async {
     final data = await _c.saveDocument();
-    await FilePicker.saveFile(
+    await FilePicker.platform.saveFile(
       fileName: 'edited_$name',
       bytes: Uint8List.fromList(data),
       type: FileType.custom,
