@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+import 'package:pdfrx/pdfrx.dart';
+import 'package:syncfusion_flutter_pdf/pdf.dart' as sf;
 
 const kBlue = Color(0xFF2F6BFF);
 
@@ -129,6 +133,25 @@ class Library extends ChangeNotifier {
     } catch (_) {}
     items.remove(i);
     _save();
+  }
+
+  Future<String> replaceFile(String oldPath, List<int> bytes) async {
+    final dir = File(oldPath).parent.path;
+    final np = '$dir/${DateTime.now().microsecondsSinceEpoch}.pdf';
+    await File(np).writeAsBytes(bytes);
+    for (final i in items) {
+      if (i.path == oldPath) {
+        i.path = np;
+        i.size = bytes.length;
+      }
+    }
+    _save();
+    Future.delayed(const Duration(seconds: 5), () async {
+      try {
+        await File(oldPath).delete();
+      } catch (_) {}
+    });
+    return np;
   }
 
   String nameOf(String? path) {
@@ -635,28 +658,4 @@ Future<String?> pickFromLibrary(BuildContext context, Library lib) {
               leading: const Icon(Icons.picture_as_pdf,
                   color: Color(0xFFE53935)),
               title:
-                  Text(i.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              subtitle: Text(fmtSize(i.size)),
-              onTap: () => Navigator.pop(ctx, i.path),
-            ),
-        ],
-      ),
-    ),
-  );
-}
-
-class ReaderPage extends StatefulWidget {
-  final Library lib;
-  final List<String?> initial;
-  const ReaderPage({super.key, required this.lib, required this.initial});
-  @override
-  State<ReaderPage> createState() => _ReaderPageState();
-}
-
-class _ReaderPageState extends State<ReaderPage> {
-  late List<String?> paths = List<String?>.of(widget.initial);
-  bool side = false;
-
-  Future<void> _pick(int idx) async {
-    final p = await pickFromLibrary(context, widget.lib);
-    if (p != nul
+                  Text(i.name, maxLines: 1, overflow: TextOverflow.
