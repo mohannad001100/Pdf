@@ -1,5 +1,5 @@
 name: pdf_duo
-description: PDF reader with split screen
+description: PDF reader with split screen and annotations
 publish_to: none
 version: 1.0.0+1
 
@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  syncfusion_flutter_pdfviewer: any
+  pdfrx: 2.4.7
+  syncfusion_flutter_pdf: any
   file_picker: ^10.3.3
   shared_preferences: any
   path_provider: any
